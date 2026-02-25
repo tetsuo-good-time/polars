@@ -485,7 +485,7 @@ pub fn to_datetime(
             let pattern = subset
                 .into_iter()
                 .find_map(|opt_val| opt_val.and_then(infer_pattern_datetime_single))
-                .ok_or_else(|| polars_err!(parse_fmt_idk = "date"))?;
+                .ok_or_else(|| polars_err!(parse_fmt_idk = "datetime", ca.name()))?;
             let mut infer = DatetimeInfer::<Int64Type>::try_from_with_unit(pattern, Some(tu))?;
             match pattern {
                 #[cfg(feature = "timezones")]
@@ -527,7 +527,7 @@ pub(crate) fn to_date(ca: &StringChunked) -> PolarsResult<DateChunked> {
             let pattern = subset
                 .into_iter()
                 .find_map(|opt_val| opt_val.and_then(infer_pattern_date_single))
-                .ok_or_else(|| polars_err!(parse_fmt_idk = "date"))?;
+                .ok_or_else(|| polars_err!(parse_fmt_idk = "date", ca.name()))?;
             let mut infer = DatetimeInfer::<Int32Type>::try_from_with_unit(pattern, None).unwrap();
             infer.coerce_string(ca).date().cloned()
         },

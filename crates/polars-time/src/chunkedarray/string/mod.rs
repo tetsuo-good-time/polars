@@ -64,19 +64,19 @@ fn sniff_fmt_datetime(ca_string: &StringChunked) -> PolarsResult<&'static str> {
     let val = get_first_val(ca_string)?;
     datetime_pattern(val, NaiveDateTime::parse_from_str)
         .or_else(|| datetime_pattern(val, NaiveDate::parse_from_str))
-        .ok_or_else(|| polars_err!(parse_fmt_idk = "datetime"))
+        .ok_or_else(|| polars_err!(parse_fmt_idk = "datetime", ca_string.name()))
 }
 
 #[cfg(feature = "dtype-date")]
 fn sniff_fmt_date(ca_string: &StringChunked) -> PolarsResult<&'static str> {
     let val = get_first_val(ca_string)?;
-    date_pattern(val, NaiveDate::parse_from_str).ok_or_else(|| polars_err!(parse_fmt_idk = "date"))
+    date_pattern(val, NaiveDate::parse_from_str).ok_or_else(|| polars_err!(parse_fmt_idk = "date", ca_string.name()))
 }
 
 #[cfg(feature = "dtype-time")]
 fn sniff_fmt_time(ca_string: &StringChunked) -> PolarsResult<&'static str> {
     let val = get_first_val(ca_string)?;
-    time_pattern(val, NaiveTime::parse_from_str).ok_or_else(|| polars_err!(parse_fmt_idk = "time"))
+    time_pattern(val, NaiveTime::parse_from_str).ok_or_else(|| polars_err!(parse_fmt_idk = "time", ca_string.name()))
 }
 
 pub trait StringMethods: AsString {

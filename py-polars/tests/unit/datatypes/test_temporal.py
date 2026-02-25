@@ -1360,10 +1360,16 @@ def test_strptime_with_invalid_tz() -> None:
 def test_strptime_unguessable_format() -> None:
     with pytest.raises(
         ComputeError,
-        match="could not find an appropriate format to parse dates, please define a format",
+        match="could not find an appropriate format to parse datetimes, please define a format",
     ):
         pl.Series(["foobar"]).str.strptime(pl.Datetime)
 
+def test_strptime_unguessable_format_includes_column_name() -> None:
+    with pytest.raises(
+        ComputeError,
+        match="could not find an appropriate format to parse datetimes in column 'x', please define a format",
+    ):
+        pl.Series('x', ["foobar"]).str.strptime(pl.Datetime)
 
 def test_convert_time_zone_invalid() -> None:
     ts = pl.Series(["2020-01-01"]).str.strptime(pl.Datetime)

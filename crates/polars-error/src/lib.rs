@@ -515,11 +515,19 @@ on startup."#.trim_start())
             $agg_len, $groups_len
         )
     };
-    (parse_fmt_idk = $dtype:expr) => {
-        polars_err!(
-            ComputeError: "could not find an appropriate format to parse {}s, please define a format",
-            $dtype,
-        )
+    (parse_fmt_idk = $dtype:expr, $col:expr) => {
+        if $col.is_empty() {
+            polars_err!(
+                ComputeError: "could not find an appropriate format to parse {}s, please define a format",
+                $dtype,
+            )
+        } else {
+            polars_err!(
+                ComputeError: "could not find an appropriate format to parse {}s in column '{}', please define a format",
+                $dtype,
+                $col,
+            )
+        }
     };
     (length_mismatch = $operation:expr, $lhs:expr, $rhs:expr) => {
         $crate::polars_err!(
